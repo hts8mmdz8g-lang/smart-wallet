@@ -4,25 +4,27 @@
 <title>Smart Wallet Novantara</title>
 <meta name="claude:search" content="Smart Wallet Novantara is a pretend e-wallet for game and roleplay money. People register, log in, transfer fictional rupiah, check history, claim daily check-ins and quests, and set a profile photo. It looks like a mobile banking app.">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap');
-:root{--bg:#f6ecd6;--card:#fffaf0;--tx:#3d2e1e;--mut:#7d6a52;--pri:#a8552b;--line:#e3cfa6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle,#ead9b4 6px,transparent 7px) 0 0/28px 28px var(--bg);color:var(--tx);font:15px Fredoka,system-ui,sans-serif}
-.town{max-width:420px;margin:auto;padding:14px 16px 0;text-align:center}.town div{font-size:30px;border-bottom:10px solid #7fa35b;letter-spacing:6px}.town b{display:inline-block;margin-top:8px;background:var(--tx);color:var(--bg);padding:4px 12px;border-radius:6px;font-size:12px}
-.g button,form button.w{box-shadow:0 5px 0 #6f3418}.g button{min-height:64px}.big{color:var(--pri)}
-main{max-width:420px;margin:auto;padding:16px 16px 90px}h1{font-size:21px;color:var(--pri)}
-.c{background:var(--card);border:2px solid var(--line);box-shadow:0 5px 0 var(--line);border-radius:10px;padding:14px;margin:10px 0;overflow-wrap:anywhere}
-label{display:block;margin:10px 0 4px;font-weight:600}
-input,select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit}
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Space+Grotesk:wght@400;700&display=swap');
+:root{--card:#141518;--tx:#f2f2f4;--mut:#94969e;--line:#2a2c31;--gold:#d9c08a;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--tx);font:14px Poppins,system-ui,sans-serif;background:linear-gradient(125deg,#3a3c42 0,#121316 12%,#2b2d32 22%,#0b0b0d 34%,#17181b 42%,#030303 65%) #030303 fixed;padding-top:env(safe-area-inset-top,0px)}
+.brand,main{max-width:420px;margin:auto;padding:0 16px}.brand{padding-top:16px;display:flex;justify-content:space-between;align-items:center}.brand b{color:var(--gold)}
+main{padding-bottom:100px}h1{font-size:19px}.mut{color:var(--mut);font-size:12px}
+.c{background:linear-gradient(150deg,#1d1e22,#101113);border:1px solid var(--line);border-radius:22px;padding:16px;margin:12px 0;overflow-wrap:anywhere}
+label{display:block;margin:10px 0 4px;font-weight:500}
+input,select{width:100%;padding:12px;border-radius:14px;border:1px solid var(--line);background:#0c0d0f;color:var(--tx);font:inherit}
 ::placeholder{color:var(--mut);opacity:.6}
-button{font:inherit;border:0;border-radius:12px;padding:12px;background:var(--pri);color:#fff;cursor:pointer}
-button:disabled{background:#777b8c;opacity:.6}.ok{background:#178a45}.w{width:100%;margin-top:12px}
-.lk{background:none;color:var(--pri)}.pw{display:flex;gap:6px}.big{font-size:32px;font-weight:800}
-.mut{color:var(--mut);font-size:13px}.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+button{font:inherit;border:1px solid var(--line);border-radius:14px;padding:12px;background:#1c1d21;color:var(--tx);cursor:pointer}
+button:disabled{opacity:.4}.w{width:100%;margin-top:12px}
+form button.w,.gold,.ok{background:var(--gold);color:#141005;border:0;font-weight:600}
+.lk{background:none;border:0;color:var(--gold)}.pw,.row{display:flex;gap:8px;align-items:center}.row{justify-content:space-between}
+.num,.big{font-family:'Space Grotesk',sans-serif;font-weight:400}.big{font-size:34px;font-weight:700}
+.bal{border-color:#54492f}.top{flex:none;color:var(--gold);line-height:1.3}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.f{background:none;border:0;padding:4px;font-size:11px}.f i{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 6px;border-radius:50%;border:1px solid #54492f;background:#1c1d21;font:24px/1 sans-serif}
 .av{width:88px;height:88px;border-radius:50%;object-fit:cover;background:var(--line);display:grid;place-items:center;font-size:36px;margin:auto}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-nav button{flex:1;background:none;color:var(--pri);border-radius:0}
-</style></head><body><header class="town"><div aria-hidden="true">🌳🏡🏠🚗🏢🌳</div><b>🧱 Novantara Roleplay</b><p class="mut" style="margin:6px 0 0">Powered by Claude</p></header><main id="app">Memuat…</main>
+nav{position:fixed;left:16px;right:16px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:388px;margin:auto;display:flex;background:#16171a;border:1px solid var(--line);border-radius:30px}
+nav button{flex:1;background:none;border:0;font-size:12px}
+</style></head><body><header class="brand"><b>Novantara Roleplay</b><span class="mut">Powered by Claude</span></header><main id="app">Memuat…</main>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
@@ -48,7 +50,7 @@ async function putAcc(a){if(db)await db.doc('acc/'+a.id).set(a);else LS.set('acc
 async function addTx(k,t){if(db)await db.doc('tx/'+k).set(t);else LS.set('tx',{...LS.get('tx'),[k]:t});if(!txs.some(x=>x.k===k))txs.push({...t,k})}
 async function hash(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const mine=()=>txs.filter(t=>t.from===me.id||t.to===me.id).sort((a,b)=>b.t-a.t);
-const bal=()=>mine().reduce((s,t)=>s+(t.to===me.id?t.n:-t.n),1000000);
+const bal=()=>mine().reduce((s,t)=>s+(t.to===me.id?t.n:-t.n),5000000);
 const flag=k=>'q-'+me.id+'-'+day()+'-'+k;
 const claimed=k=>txs.some(t=>t.k===k+'-'+me.id+'-'+day());
 const field=(id,l,ph,type='text')=>`<label for="${id}">${l}</label><input id="${id}" type="${type}" placeholder="${ph}" required>`;
@@ -65,18 +67,26 @@ ${d?`<label for="st">Status</label><select id="st" required><option value="">Adm
 ${field('uid','ID Akun',d?'Minimal 6 angka, bebas':'ID akun kamu')}
 <button class="w">${d?'Buat Akun':'Masuk'}</button></form><button class="w lk" data-go="${d?'login':'daftar'}">${d?'Sudah punya akun? Login':'Belum punya akun? Daftar'}</button>`}
 else if(page==='home'){const now=new Date(),used=mine().filter(t=>t.from===me.id&&new Date(t.t).getMonth()===now.getMonth()&&new Date(t.t).getFullYear()===now.getFullYear()).reduce((s,t)=>s+t.n,0);
+const f=(p,i,l)=>`<button class="f" data-go="${p}"><i>${i}</i>${l}</button>`;
 h=`<p class="mut">${now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p><h1>Selamat datang, ${esc(me.nama)}!</h1>
-<div class="c"><div>Saldo saat ini</div><div class="big">${rp(bal())}</div><div class="mut">Terpakai bulan ${now.toLocaleDateString('id-ID',{month:'long',year:'numeric'})}: ${rp(used)}</div></div>
-<div class="g"><button data-go="transfer">✈️ Transfer</button><button type="button">➕ Top Up</button><button data-go="riwayat">📝 Riwayat Keuangan</button><button data-go="checkin">🕒 Check In Harian</button></div>`}
+<div class="c bal"><div class="row"><div><div class="mut">Saldo saat ini</div><div class="big">${rp(bal())}</div></div><button class="top" data-go="topup">＋<br>Top Up</button></div><div class="mut">Terpakai di ${now.toLocaleDateString('id-ID',{month:'long'})}: <span class="num">${rp(used)}</span></div></div>
+<div class="c g">${f('transfer','✈️','Transfer')}${f('riwayat','📝','Riwayat keuangan')}${f('checkin','🕒','Check in harian')}</div>`}
+else if(page==='topup')h='<h1>＋ Top Up</h1><div class="c g">'+[10000,20000,50000,75000,100000,200000].map(n=>`<button class="num" data-amt="${n}">${rp(n)}</button>`).join('')+'</div><div class="c pw"><input id="cus" type="number" inputmode="numeric" placeholder="Nominal lain (min. 1.000)"><button class="gold" data-ok aria-label="Pilih nominal">✓</button></div><div id="panel"></div>'+back;
 else if(page==='transfer')h=`<h1>✈️ Transfer</h1><form class="c" id="kirim">${field('to','ID akun tujuan','ID e-wallet penerima')}${field('n','Nominal','Minimal 5.000','number')}${field('msg','Pesan','Pesan untuk penerima')}<button class="w">Transfer</button></form>${back}`;
 else if(page==='sukses')h=`<div class="c" style="text-align:center"><div style="font-size:70px">✅</div><h2>Berhasil di transfer</h2></div>${back}`;
 else if(page==='riwayat')h='<h1>📝 Riwayat Keuangan</h1>'+(mine().map(t=>{const i=t.to===me.id;return `<div class="c"><b style="color:${i?'#22a558':'#e0484d'}">${i?'Pemasukan +':'Pengeluaran −'} ${rp(t.n)}</b><div class="mut">${tgl(t.t)} · ${i?'dari '+esc(t.fn):'ke '+esc(t.tn)}${t.msg?' · “'+esc(t.msg)+'”':''}</div></div>`}).join('')||'<p class="mut">Belum ada transaksi.</p>')+back;
 else if(page==='checkin'){const item=(k,l,n,done)=>`<div class="c row"><div>${l}<div class="mut">+ ${rp(n)}</div></div><button class="ok" data-claim="${k}" data-n="${n}" data-l="${l}" ${!done?'disabled':claimed(k)?'disabled':''}>${claimed(k)?'Diklaim':'Klaim'}</button></div>`;
 h='<h1>🕒 Check In Harian</h1>'+item('ci','Check in harian',50000,true)+'<h2>Quest Harian</h2>'+item('q1','Buka website',10000,true)+item('q2','Cek profil kamu',5000,LS.get(flag('profil')))+item('q3','Cek riwayat transaksi',5000,LS.get(flag('riwayat')))+item('q4','Klaim check in harian',10000,claimed('ci'))+back}
 else h=`<h1>Profil</h1><div class="c" style="text-align:center">${ava()}<button class="lk" data-edit>✏️ Edit foto</button><div id="pick" class="g" hidden><label class="c">🖼️ Perpustakaan foto<input type="file" accept="image/*" hidden></label><label class="c">📁 Ambil file<input type="file" hidden></label></div></div>
-<div class="c"><p><b>Nama akun:</b> ${esc(me.nama)}</p><p><b>Status:</b> ${esc(me.status)}</p><p><b>Akun Roblox:</b> ${esc(me.roblox)}</p><p><b>Tanggal dibuat:</b> ${tgl(me.dibuat)}</p><p><b>ID akun:</b> ${esc(me.id)}</p><div class="row"><span><b>Password:</b> <span id="ps">••••••</span></span><button data-show aria-label="Lihat password">👁️</button></div></div><button class="w lk" data-out>Keluar</button>`;
+<div class="c"><p><b>Nama akun:</b> ${esc(me.nama)}</p><p><b>Status:</b> ${esc(me.status)}</p><p><b>Akun Roblox:</b> ${esc(me.roblox)}</p><p><b>Tanggal dibuat:</b> ${tgl(me.dibuat)}</p><p><b>ID akun:</b> ${esc(me.id)}</p><div class="row"><span><b>Password:</b> <span id="ps">••••••</span></span><button data-show aria-label="Lihat password">👁️</button></div></div><button class="w lk" data-out><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px"><path d="M3 21h18M6 21V4h8v17M14 4l5 2v15M11 12h.01"/></svg> Log out</button>`;
 app.innerHTML=`<p class="mut" id="note" role="alert">${esc(note)}</p>`+h+(me?'<nav><button data-go="home">🏠<br>Beranda</button><button data-go="profil">👤<br>Profil</button></nav>':'')}
 const say=m=>{note=m;$('#note').textContent=m;scrollTo(0,0)};
+const SOCIABUZZ='https://sociabuzz.com/marvillebrook_roleplay/tribe';
+let amt=0;
+const pkey=()=>'tp-'+me.id;
+function cek(){if(!me)return;const p=LS.get(pkey());if(p&&txs.some(t=>t.k===p.kode)){LS.set(pkey(),null);page='home';render();app.insertAdjacentHTML('afterbegin','<div class="c" style="text-align:center"><div style="font-size:56px">✅</div><h2>Berhasil topup!</h2></div>');scrollTo(0,0)}}
+function pilih(n){if(!Number.isInteger(n)||n<1000)return say('Nominal minimal Rp 1.000.');amt=n;$('#panel').innerHTML=`<div class="c"><div class="mut">Nominal topup</div><div class="big">${rp(n)}</div><button class="gold w" data-pay>Topup</button></div>`;$('#panel').scrollIntoView()}
+function bayar(){if(!SOCIABUZZ.startsWith('http'))return say('Link Sociabuzz belum dipasang admin.');const kode='TP-'+me.id+'-'+Date.now().toString(36).toUpperCase();LS.set(pkey(),{kode,n:amt});window.open(SOCIABUZZ,'_blank');$('#panel').innerHTML=`<div class="c">Bayar <b class="num">${rp(amt)}</b> di Sociabuzz, lalu tulis kode ini di kolom pesan:<p class="num" style="user-select:all;color:var(--gold)">${kode}</p><div class="mut">Saldo masuk setelah admin mengecek pembayaran.</div></div>`}
 app.addEventListener('submit',async e=>{e.preventDefault();const f=e.target.id,v=i=>$('#'+i).value.trim(),btn=e.target.querySelector('button.w');btn.disabled=true;
 try{
 if(f==='kirim'){const to=v('to'),n=Number(v('n'));
@@ -94,6 +104,9 @@ pass=p;go('home')
 }catch(err){say('Gagal menyimpan. Cek koneksi dan aturan database, lalu coba lagi.')}finally{btn.disabled=false}});
 app.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
 if(d.go)go(d.go);
+else if(d.amt)pilih(Number(d.amt));
+else if('ok' in d)pilih(Number($('#cus').value));
+else if('pay' in d)bayar();
 else if(d.eye){const i=$('#'+d.eye);i.type=i.type==='password'?'text':'password'}
 else if('show' in d){const s=$('#ps');s.textContent=s.textContent==='••••••'?pass:'••••••'}
 else if('edit' in d)$('#pick').hidden=!$('#pick').hidden;
@@ -102,7 +115,7 @@ else if(d.claim){b.disabled=true;try{await addTx(d.claim+'-'+me.id+'-'+day(),{fr
 app.addEventListener('change',async e=>{const file=e.target.type==='file'&&e.target.files[0];if(!file)return;
 try{const img=await createImageBitmap(file),c=document.createElement('canvas'),s=Math.min(img.width,img.height);c.width=c.height=128;c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,128,128);const a={...me,foto:c.toDataURL('image/jpeg',.8)};await putAcc(a);me=a;render()}catch(x){say('Foto gagal dipasang. Pilih file gambar.')}});
 (async()=>{try{if(firebaseConfig.projectId!=='ISI_DI_SINI'){firebase.initializeApp(firebaseConfig);db=firebase.firestore()}}catch(e){}
-if(db)db.collection('tx').onSnapshot(s=>{txs=s.docs.map(d=>({...d.data(),k:d.id}));if(me&&['home','riwayat','checkin'].includes(page))render()},()=>{});
+if(db)db.collection('tx').onSnapshot(s=>{txs=s.docs.map(d=>{const x=d.data();return{...x,t:x.t&&x.t.toMillis?x.t.toMillis():x.t,k:d.id}});if(me&&['home','riwayat','checkin'].includes(page))render();cek()},()=>{});
 else txs=Object.entries(LS.get('tx')||{}).map(([k,t])=>({...t,k}));
 page='daftar';render();if(!db)say('Mode lokal: data cuma tersimpan di perangkat ini.')})();
 </script></body></html>
