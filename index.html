@@ -54,7 +54,7 @@ async function addTx(k,t){if(db)await db.doc('tx/'+k).set(t);else LS.set('tx',{.
 async function hash(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const mine=()=>txs.filter(t=>t.from===me.id||t.to===me.id).sort((a,b)=>b.t-a.t);
 const bal=()=>mine().reduce((s,t)=>s+(t.to===me.id?t.n:-t.n),10000000);
-const bisaTf=()=>{let p=0;for(const t of mine().reverse()){if(t.to===me.id){if(t.from!=='MODAL')p+=t.n}else if(/^\d+$/.test(t.to))p=Math.max(0,p-t.n)}return Math.max(0,Math.min(p,bal()))};
+const bisaTf=()=>{let p=0;for(const t of mine().reverse()){if(t.to===me.id){if(t.from!=='MODAL')p+=t.n}else if(/^\d+$/.test(t.to)||t.to==='DENDA')p=Math.max(0,p-t.n)}return Math.max(0,Math.min(p,bal()))};
 const flag=k=>'q-'+me.id+'-'+day()+'-'+k;
 const claimed=k=>txs.some(t=>t.k===k+'-'+me.id+'-'+day());
 const field=(id,l,ph,type='text')=>`<label for="${id}">${l}</label><input id="${id}" type="${type}" placeholder="${ph}" required>`;
