@@ -26,6 +26,8 @@ nav{position:fixed;left:16px;right:16px;bottom:calc(10px + env(safe-area-inset-b
 nav button{flex:1;background:none;border:0;font-size:12px}
 .logo{width:48px;height:48px;border-radius:14px;border:1px solid #54492f}
 textarea{width:100%;padding:12px;border-radius:14px;border:1px solid var(--line);background:#0c0d0f;color:var(--tx);font:inherit}
+.sr{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px dashed var(--line)}.sr b{text-align:right;min-width:0;overflow-wrap:anywhere}
+textarea{width:100%;box-sizing:border-box;font:inherit;padding:12px;border-radius:14px;border:1px solid var(--line);background:#1c1d21;color:var(--tx);resize:vertical}
 </style></head><body><header class="brand"><span class="row"><span class="logo" aria-label="Logo sementara" style="display:grid;place-items:center;font-size:26px;color:var(--gold)">?</span><b>Belum Ada</b></span><span class="mut" style="text-align:right"><b style="color:var(--gold)">Martin 3.0</b><br>Powered by Claude</span></header><main id="app">Memuat…</main>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -61,7 +63,29 @@ const field=(id,l,ph,type='text')=>`<label for="${id}">${l}</label><input id="${
 const pwf=()=>`<label for="pw">Password</label><div class="pw"><input id="pw" type="password" placeholder="Masukkan password" required><button type="button" data-eye="pw" aria-label="Lihat password">👁️</button></div>`;
 const back='<button class="w" data-go="home">Kembali</button>';
 const ava=()=>me.foto?`<img class="av" alt="Foto profil" src="${esc(me.foto)}">`:'<div class="av">👤</div>';
-function go(p){page=p;note='';if(me&&(p==='profil'||p==='riwayat'))LS.set(flag(p),1);render();scrollTo(0,0)}
+function go(p){page=p;note='';daftarPT();if(me&&(p==='profil'||p==='riwayat'))LS.set(flag(p),1);render();scrollTo(0,0)}
+let struk=null;
+function strukView(){if(!struk)return back;const r=(k,v)=>`<div class="sr"><span class="mut">${k}</span><b>${v}</b></div>`;
+return `<div class="c struk"><div style="text-align:center"><div style="font-size:56px">✅</div><h2>Berhasil di transfer</h2><p class="mut">Struk bukti pembayaran</p><div class="big">${rp(struk.n)}</div></div>${r('Pengirim',esc(struk.fn))}${r('Penerima',esc(struk.tn))}${r('ID penerima',esc(struk.to))}${r('Jumlah nominal',rp(struk.n))}${r('Tanggal pembayaran',new Date(struk.t).toLocaleString('id-ID',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}))}</div><button class="w gold" data-simpan>💾 Simpan struk</button>${back}`}
+function simpanStruk(){const c=document.createElement('canvas');c.width=720;c.height=860;const x=c.getContext('2d');
+x.fillStyle='#141518';x.fillRect(0,0,720,860);x.textAlign='center';x.fillStyle='#d9c08a';x.font='600 34px sans-serif';x.fillText('Smart Wallet Belum Ada',360,80);
+x.fillStyle='#f2f2f4';x.font='600 40px sans-serif';x.fillText('✅ Berhasil di transfer',360,170);x.font='700 56px sans-serif';x.fillText(rp(struk.n),360,260,640);
+[['Pengirim',struk.fn],['Penerima',struk.tn],['ID penerima',struk.to],['Jumlah nominal',rp(struk.n)],['Tanggal pembayaran',new Date(struk.t).toLocaleString('id-ID',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})]].forEach(([k,v],i)=>{const y=350+i*90;x.fillStyle='#2a2c31';x.fillRect(48,y,624,2);x.font='26px sans-serif';x.textAlign='left';x.fillStyle='#94969e';x.fillText(k,48,y+52);x.textAlign='right';x.fillStyle='#f2f2f4';x.fillText(v,672,y+52,360)});
+x.textAlign='center';x.fillStyle='#94969e';x.font='22px sans-serif';x.fillText('Uang fiksi untuk game / roleplay',360,830);
+const url=c.toDataURL('image/png'),nama='struk-'+struk.t+'.png',bin=atob(url.split(',')[1]),file=new File([Uint8Array.from(bin,ch=>ch.charCodeAt(0))],nama,{type:'image/png'});
+const unduh=()=>{const a=document.createElement('a');a.href=url;a.download=nama;document.body.appendChild(a);a.click();a.remove()};
+if(navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({files:[file]}).catch(e=>{if(e.name!=='AbortError')unduh()});else unduh()}
+document.addEventListener('click',e=>{if(e.target.closest('[data-simpan]')&&struk)simpanStruk()});
+let daftar=null,pilihan=null,masuk=null;
+function daftarPT(){if(!me||!me.pt||me.acc!=='ok')return;const p={id:me.id,nama:me.nama,jenis:me.jenis};if(db)db.doc('pt/'+me.id).set(p).catch(()=>{});else LS.set('pt',{...LS.get('pt'),[me.id]:p})}
+async function muatLoker(){daftar=null;go('loker');try{daftar=db?(await db.collection('pt').get()).docs.map(d=>d.data()):Object.values(LS.get('pt')||{});if(page==='loker')render()}catch(e){say('Gagal memuat. Cek Rules Firestore.')}}
+async function muatInbox(){masuk=null;go('inbox');try{const l=db?(await db.collection('lamar').where('pt','==',me.id).get()).docs.map(d=>({...d.data(),k:d.id})):Object.entries(LS.get('lamar')||{}).map(([k,v])=>({...v,k})).filter(v=>v.pt===me.id);masuk=l.sort((a,b)=>b.t-a.t);if(page==='inbox')render()}catch(e){say('Gagal memuat. Cek Rules Firestore.')}}
+async function simpanLamar(k,v){if(db)await db.doc('lamar/'+k).set(v,{merge:true});else{const a=LS.get('lamar')||{};LS.set('lamar',{...a,[k]:{...a[k],...v}})}}
+document.addEventListener('submit',async e=>{if(e.target.id!=='lmr')return;e.preventDefault();const v=i=>$('#'+i).value.trim(),b=e.target.querySelector('button');if(!v('ln')||!v('lt')||!v('lk'))return say('Isi semua kolom dulu.');b.disabled=true;
+try{await simpanLamar(pilihan.id+'-'+me.id+'-'+Date.now(),{pt:pilihan.id,uid:me.id,nama:v('ln'),tujuan:v('lt'),keahlian:v('lk'),status:'tunggu',t:Date.now()});go('terkirim')}catch(x){say('Gagal mengirim. Cek Rules Firestore.');b.disabled=false}});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.go==='loker')muatLoker();else if('inbox' in d)muatInbox();else if(d.lamar){if(me.pt)return say('Akun perusahaan tidak bisa melamar.');pilihan=daftar.find(p=>p.id===d.lamar);go('lamar')}
+else if(d.jawab){const l=masuk.find(x=>x.k===d.k);b.disabled=true;try{if(d.jawab==='acc'&&!(me.tim||[]).some(x=>x.id===l.uid))await simpanTim([...(me.tim||[]),{id:l.uid,nama:l.nama,ket:'Karyawan',spek:''}]);await simpanLamar(l.k,{status:d.jawab});l.status=d.jawab;render()}catch(x){say('Gagal menyimpan. Cek Rules Firestore.');b.disabled=false}}});
 function render(){
 let h='';
 if(page==='daftar'||page==='login'){const d=page==='daftar';
@@ -74,7 +98,7 @@ else if(page==='home'){const now=new Date(),used=mine().filter(t=>t.from===me.id
 const f=(p,i,l)=>`<button class="f" data-go="${p}"><i>${i}</i>${l}</button>`;
 h=`<p class="mut">${now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p><h1>Selamat datang, ${esc(me.nama)}!</h1>
 <div class="c bal"><div class="row"><div><div class="mut">Saldo saat ini</div><div class="big">${rp(bal())}</div></div><button class="top" data-go="topup">＋<br>Top Up</button></div><div class="mut">Bisa ditransfer: <span class="num">${rp(bisaTf())}</span></div><div class="mut">Terpakai di ${now.toLocaleDateString('id-ID',{month:'long'})}: <span class="num">${rp(used)}</span></div></div>
-<div class="c g" style="grid-template-columns:repeat(4,1fr)">${f('transfer','✈️','Transfer')}${f('masukan','💡','Masukan')}${f('checkin','🕒','Check in harian')}${f('dukungan','💲','Dukungan')}</div>`}
+<div class="c g" style="grid-template-columns:repeat(3,1fr)">${f('transfer','✈️','Transfer')}${f('masukan','💡','Masukan')}${f('checkin','🕒','Check in harian')}${f('dukungan','💲','Dukungan')}${f('loker','🏪','Lowongan')}</div>`}
 else if(page==='topup')h='<h1>＋ Top Up</h1><div class="c g">'+[10000,20000,50000,75000,100000,200000].map(n=>`<button class="num" data-amt="${n}">${rp(n)}<br><small class="mut">Harga ${rp(harga(n))}</small></button>`).join('')+'</div><div class="c pw"><input id="cus" type="number" inputmode="numeric" placeholder="Nominal lain (min. 1.000)"><button class="gold" data-ok aria-label="Pilih nominal">✓</button></div><div id="est" class="num" style="color:var(--gold)" aria-live="polite"></div><div id="panel"></div>'+back;
 else if(page==='admin')h=adminView();
 else if(page==='masukan')h='<h1>💡 Masukan</h1><form class="c" id="msk"><label for="isi">Berikan masukan anda</label><textarea id="isi" rows="5" maxlength="500" required></textarea><button class="w">Kirim</button></form>'+back;
@@ -83,13 +107,17 @@ else if(page==='top')h=topView();
 else if(page==='ptdaftar'||page==='ptlogin')h=ptView();
 else if(page==='gaji')h=gajiView();
 else if(page==='transfer')h=`<h1>✈️ Transfer</h1><p class="mut">Bisa ditransfer: <span class="num">${rp(bisaTf())}</span> (modal awal tidak bisa)</p><form class="c" id="kirim">${field('to','ID akun tujuan','ID e-wallet penerima')}${field('n','Nominal','Minimal 5.000','number')}${field('msg','Pesan','Pesan untuk penerima')}<button class="w">Transfer</button></form>${back}`;
-else if(page==='sukses')h=`<div class="c" style="text-align:center"><div style="font-size:70px">✅</div><h2>Berhasil di transfer</h2></div>${back}`;
+else if(page==='sukses')h=strukView();
 else if(page==='riwayat')h='<h1>📝 Riwayat Keuangan</h1>'+(mine().map(t=>{const i=t.to===me.id;return `<div class="c"><b style="color:${i?'#22a558':'#e0484d'}">${i?'Pemasukan +':'Pengeluaran −'} ${rp(t.n)}</b><div class="mut">${tgl(t.t)} · ${i?'dari '+esc(t.fn):'ke '+esc(t.tn)}${t.msg?' · “'+esc(t.msg)+'”':''}</div></div>`}).join('')||'<p class="mut">Belum ada transaksi.</p>')+back;
 else if(page==='checkin'){const item=(k,l,n,done)=>`<div class="c row"><div>${l}<div class="mut">+ ${rp(n)}</div></div><button class="ok" data-claim="${k}" data-n="${n}" data-l="${l}" ${!done?'disabled':claimed(k)?'disabled':''}>${claimed(k)?'Diklaim':'Klaim'}</button></div>`;
 h='<h1>🕒 Check In Harian</h1>'+item('ci','Check in harian',50000,true)+'<h2>Quest Harian</h2>'+item('q1','Buka website',10000,true)+item('q2','Cek profil kamu',5000,LS.get(flag('profil')))+item('q3','Cek riwayat transaksi',5000,LS.get(flag('riwayat')))+item('q4','Klaim check in harian',10000,claimed('ci'))+back}
 else h=`<h1>Profil</h1><div class="c" style="text-align:center">${ava()}<button class="lk" data-edit>✏️ Edit foto</button><div id="pick" class="g" hidden><label class="c">🖼️ Perpustakaan foto<input type="file" accept="image/*" hidden></label><label class="c">📁 Ambil file<input type="file" hidden></label></div></div>
 <div class="c"><p><b>Nama akun:</b> ${esc(me.nama)}</p>${me.pt?`<p><b>Jenis:</b> ${esc(me.jenis)}</p><p><b>Pemilik:</b> ${esc(me.pemilik)}</p>`:`<p><b>Status:</b> ${esc(me.status)}</p><p><b>Akun Roblox:</b> ${esc(me.roblox)}</p>`}<p><b>Tanggal dibuat:</b> ${tgl(me.dibuat)}</p><p><b>ID akun:</b> ${esc(me.id)}</p><div class="row"><span><b>Password:</b> <span id="ps">••••••</span></span><button data-show aria-label="Lihat password">👁️</button></div></div><button class="w lk" data-out><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px"><path d="M3 21h18M6 21V4h8v17M14 4l5 2v15M11 12h.01"/></svg> Log out</button>`;
-if(page==='profil'&&me&&me.pt)h+=timView();
+if(page==='profil'&&me&&me.pt)h+='<button class="w gold" data-inbox>📥 Inbox lamaran</button>'+timView();
+if(me&&page==='loker')h='<h1>🏪 Lowongan Kerja</h1>'+(daftar===null?'<p class="mut">Memuat…</p>':daftar.map(p=>`<button class="w" data-lamar="${esc(p.id)}">🏢 <b>${esc(p.nama)}</b><br><span class="mut">${esc(p.jenis)}</span></button>`).join('')||'<p class="mut">Belum ada perusahaan yang membuka lowongan.</p>')+back;
+if(me&&page==='lamar')h=`<h1>📄 Lamar ke ${esc(pilihan.nama)}</h1><form class="c" id="lmr">${field('ln','Nama','Nama kamu')}<label for="lt">Tujuan masuk ke perusahaan</label><textarea id="lt" rows="5" maxlength="1000" required></textarea><label for="lk">Keahlian yang dimiliki</label><textarea id="lk" rows="4" maxlength="1000" required></textarea><label for="li">ID akun</label><input id="li" value="${esc(me.id)}" readonly><button class="w">Kirim</button></form><button class="w" data-go="loker">Kembali</button>`;
+if(me&&page==='terkirim')h='<div class="c" style="text-align:center"><div style="font-size:70px">✅</div><h2>Berhasil di kirim</h2><p class="mut">Tunggu di-Acc oleh perusahaan</p></div>'+back;
+if(me&&me.pt&&page==='inbox')h='<h1>📥 Inbox Lamaran</h1>'+(masuk===null?'<p class="mut">Memuat…</p>':masuk.map(l=>`<div class="c"><b>${esc(l.nama)}</b><div class="mut">ID ${esc(l.uid)} · ${tgl(l.t)}</div><p><b>Tujuan:</b><br><span style="white-space:pre-wrap">${esc(l.tujuan)}</span></p><p><b>Keahlian:</b><br><span style="white-space:pre-wrap">${esc(l.keahlian)}</span></p>${l.status==='tunggu'?`<div class="row"><button class="w" style="background:#c62f35;color:#fff" data-jawab="tolak" data-k="${esc(l.k)}">Tolak</button><button class="w" style="background:#1b7f43;color:#fff" data-jawab="acc" data-k="${esc(l.k)}">Acc</button></div>`:`<b>${l.status==='acc'?'✅ Diterima':'❌ Ditolak'}</b>`}</div>`).join('')||'<p class="mut">Belum ada lamaran.</p>')+'<button class="w" data-go="profil">Kembali</button>';
 app.innerHTML=`<p class="mut" id="note" role="alert">${esc(note)}</p>`+h+(me?'<nav><button data-go="home">🏠<br>Beranda</button><button data-go="riwayat">📝<br>Riwayat</button><button data-go="top">🔥<br>Top 10</button><button data-go="profil">👤<br>Profil</button><button data-go="admin">🔐<br>Admin</button></nav>':'')}
 const say=m=>{note=m;$('#note').textContent=m;scrollTo(0,0)};
 const SOCIABUZZ='https://sociabuzz.com/martinwebsite/tribe';
@@ -178,14 +206,14 @@ if(m){try{if(b.dataset.ban){if(!confirm((m.ban?'Buka ban ':'Ban akun ')+m.nama+'
 else{const n=saldo(x);if(n<=0)return say('Saldo sudah kosong.');if(!confirm('Hapus saldo '+m.nama+' sebesar '+rp(n)+'?'))return;await db.collection('tx').doc('A-'+Date.now()).set({from:x,fn:'Hapus saldo',to:'DENDA',tn:'Hapus saldo '+m.nama,n,t:Date.now()});render()}}catch(err){say('Gagal. Cek Rules sudah diganti.')}return}
 if('admout' in b.dataset){await firebase.auth().signOut();members=null;go('login')}
 else if(b.dataset.del&&confirm('Hapus transaksi ini?')){try{await db.collection('tx').doc(b.dataset.del).delete()}catch(x){say('Gagal menghapus.')}}});
-app.addEventListener('submit',async e=>{e.preventDefault();const f=e.target.id,v=i=>$('#'+i).value.trim(),btn=e.target.querySelector('button.w');if(['adm','aksi','msk','dkg','ptdaftar','ptlogin','tim','gj'].includes(f))return;btn.disabled=true;
+app.addEventListener('submit',async e=>{e.preventDefault();const f=e.target.id,v=i=>$('#'+i).value.trim(),btn=e.target.querySelector('button.w');if(['adm','aksi','msk','dkg','ptdaftar','ptlogin','tim','gj','lmr'].includes(f))return;btn.disabled=true;
 try{
 if(f==='kirim'){const to=v('to'),n=Number(v('n'));
 if(!/^\d{6,}$/.test(to)||to===me.id)return say('ID tujuan tidak valid.');
 if(!Number.isInteger(n)||n<5000)return say('Nominal minimal Rp 5.000.');
 if(n>bal())return say('Saldo tidak cukup.');if(n>bisaTf())return say('Modal awal tidak bisa ditransfer. Yang bisa kamu kirim: '+rp(bisaTf()));
 const a=await getAcc(to);if(!a)return say('ID akun tujuan tidak ditemukan.');if(a.pt&&a.acc!=='ok')return say('Perusahaan ini belum disetujui admin.');
-await addTx('t-'+me.id+'-'+Date.now(),{from:me.id,fn:me.nama,to,tn:a.nama,n,msg:v('msg'),t:Date.now()});return go('sukses')}
+const t={from:me.id,fn:me.nama,to,tn:a.nama,n,msg:v('msg'),t:Date.now()};await addTx('t-'+me.id+'-'+t.t,t);struk=t;return go('sukses')}
 const id=v('uid'),nm=v('nm'),p=$('#pw').value;
 if(!/^\d{6,}$/.test(id))return say('ID akun harus angka, minimal 6 digit.');
 const old=await getAcc(id),h=await hash(id+':'+p);
